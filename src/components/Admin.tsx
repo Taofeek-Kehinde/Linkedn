@@ -114,10 +114,7 @@ export const AdminPanel: React.FC = () => {
     }
   };
 
-  const handleShowQR = (show: Show) => {
-    setSelectedShow(show);
-    setShowQRCode(true);
-  };
+
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);

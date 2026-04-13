@@ -67,15 +67,6 @@ export const ChatPage: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Fetch messages when user is selected
-  useEffect(() => {
-    if (selectedChatUser && currentUser) {
-      fetchMessages();
-      const interval = setInterval(fetchMessages, 3000);
-      return () => clearInterval(interval);
-    }
-  }, [selectedChatUser, currentUser]);
-
   const fetchMessages = async () => {
     if (!currentUser || !selectedChatUser) return;
     
@@ -87,6 +78,15 @@ export const ChatPage: React.FC = () => {
       console.error('Failed to fetch messages:', error);
     }
   };
+
+  // Fetch messages when user is selected
+  useEffect(() => {
+    if (selectedChatUser && currentUser) {
+      fetchMessages();
+      const interval = setInterval(fetchMessages, 3000);
+      return () => clearInterval(interval);
+    }
+  }, [selectedChatUser, currentUser]);
 
   const handleSendMessage = async () => {
     if (!message.trim() || !currentUser || !selectedChatUser) return;

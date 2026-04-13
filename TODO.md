@@ -6,5 +6,5 @@
 - [x] Step 3: Fix src/components/ShowInterface.tsx (add useEffect deps [currentShow, loadShowData, navigate, showStatus], remove token from auth destructures)
 - [x] Step 4: Update this TODO.md with completion status and verify linting
 
-All ESLint errors fixed successfully.
+All ESLint errors fixed successfully. Run `npm run lint` to verify.
 

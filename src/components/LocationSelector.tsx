@@ -13,7 +13,7 @@ export const LocationSelector: React.FC = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [userName, setUserName] = useState('');
   const navigate = useNavigate();
-  const { currentShow, currentUser, setCurrentUser, setCurrentAttendee, loadShowData } = useApp();
+  const { currentShow, currentUser, setCurrentUser, loadShowData } = useApp();
 
   // Get selfie from localStorage
   const selfieDataUrl = localStorage.getItem('tempSelfie');
@@ -63,7 +63,7 @@ export const LocationSelector: React.FC = () => {
     setIsJoining(true);
     
     try {
-      const { user, token } = await api.authWithPhone(phoneNumber, userName || undefined);
+      const { user } = await api.authWithPhone(phoneNumber, userName || undefined);
       setCurrentUser(user);
       await joinShow();
     } catch (error) {

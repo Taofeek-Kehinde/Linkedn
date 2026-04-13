@@ -16,7 +16,7 @@ export const SelfiePage: React.FC = () => {
   const streamRef = useRef<MediaStream | null>(null);
   const navigate = useNavigate();
   const { currentShow } = useApp();
-  const [searchParams] = useSearchParams();
+
 
   // Array of party background images
   const backgroundImages = [
