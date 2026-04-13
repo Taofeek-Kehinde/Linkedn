@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { FaRedoAlt, FaCheckCircle, FaSyncAlt, FaArrowLeft } from 'react-icons/fa';
 import { MdPhotoCamera } from 'react-icons/md';

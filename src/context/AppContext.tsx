@@ -155,7 +155,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }, 30000);
 
     return () => clearInterval(interval);
-  }, [currentShow?.id, showStatus, currentAttendee?.id]);
+  }, [currentShow, showStatus, currentAttendee]);
 
   return (
     <AppContext.Provider value={{

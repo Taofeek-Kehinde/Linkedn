@@ -67,21 +67,18 @@ export const ChatPage: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const fetchMessages = async () => {
-    if (!currentUser || !selectedChatUser) return;
-    
-    try {
-      const response = await fetch(`http://localhost:5000/api/messages/${currentUser.id}/${selectedChatUser.userId}`);
-      const data = await response.json();
-      setMessages(Array.isArray(data) ? data : []);
-    } catch (error) {
-      console.error('Failed to fetch messages:', error);
-    }
-  };
-
   // Fetch messages when user is selected
   useEffect(() => {
     if (selectedChatUser && currentUser) {
+      const fetchMessages = async () => {
+        try {
+          const response = await fetch(`http://localhost:5000/api/messages/${currentUser.id}/${selectedChatUser.userId}`);
+          const data = await response.json();
+          setMessages(Array.isArray(data) ? data : []);
+        } catch (error) {
+          console.error('Failed to fetch messages:', error);
+        }
+      };
       fetchMessages();
       const interval = setInterval(fetchMessages, 3000);
       return () => clearInterval(interval);

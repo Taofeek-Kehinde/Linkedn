@@ -23,8 +23,8 @@ export const AdminPanel: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  const [selectedShow, setSelectedShow] = useState<Show | null>(null);
-  const [showQRCode, setShowQRCode] = useState(false);
+  const selectedShow = useState<Show | null>(null)[0];
+  const showQRCode = useState(false)[0];
   const navigate = useNavigate();
 
   useEffect(() => {
