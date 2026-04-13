@@ -1,9 +1,10 @@
-# Fix: Show profile in the middle
+# ESLint Fixes Task
 
-## Plan Steps:
-- [x] Step 1: Update ShowInterface.tsx layout for central featured profile section (300px circle portrait)
-- [x] Step 2: Add featured attendee logic and large image rendering with error handling
-- [x] Step 3: Reduce dark overlay opacity to 0.3 for better background selfie visibility
-- [x] Step 4: Add smooth fade-in animation for central profile
-- [x] Step 5: Fixed chat navigation to use /chat instead of home
-- [x] Task complete
+## Steps to Complete:
+- [x] Step 1: Fix src/components/SelfiePage.tsx (remove unused imports FaCamera, MdCameraswitch, BiRefresh and isContinue var)
+- [x] Step 2: Fix src/context/AppContext.tsx (remove io import, delete setSocket state/context, add useEffect deps [currentShow?.id, showStatus, currentAttendee?.id])
+- [x] Step 3: Fix src/components/ShowInterface.tsx (add useEffect deps [currentShow, loadShowData, navigate, showStatus], remove token from auth destructures)
+- [x] Step 4: Update this TODO.md with completion status and verify linting
+
+All ESLint errors fixed successfully.
+

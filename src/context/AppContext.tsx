@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, Show, Attendee, Message } from '../types';
 import { api } from '../services/api';
-import io, { Socket } from 'socket.io-client';
+import { Socket } from 'socket.io-client';
 
 interface AppContextType {
   currentUser: User | null;
@@ -11,7 +11,7 @@ interface AppContextType {
   messages: Message[];
   showStatus: 'upcoming' | 'live' | 'ended';
   timeRemaining: number;
-  socket: Socket | null;
+  socket?: Socket | null;
   setCurrentUser: (user: User | null) => void;
   setCurrentShow: (show: Show | null) => void;
   setCurrentAttendee: (attendee: Attendee | null) => void;
@@ -69,7 +69,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [messages, setMessages] = useState<Message[]>([]);
   const [showStatus, setShowStatus] = useState<'upcoming' | 'live' | 'ended'>('upcoming');
   const [timeRemaining, setTimeRemaining] = useState(0);
-  const [socket, setSocket] = useState<Socket | null>(null);
+  const [socket] = useState<Socket | null>(null);
 
   const loadShowData = async (showId: string): Promise<Show> => {
     try {
@@ -166,7 +166,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       messages,
       showStatus,
       timeRemaining,
-      socket,
+    
       setCurrentUser,
       setCurrentShow,
       setCurrentAttendee,

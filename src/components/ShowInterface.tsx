@@ -45,7 +45,7 @@ const [userSelfie, setUserSelfie] = useState<string>('');
     // Always refresh data on mount/refresh
     loadShowData(currentShow.id).catch(console.error);
     
-  }, []); // End first useEffect
+  }, [currentShow, loadShowData, navigate, showStatus]); // End first useEffect
 
   // Update featured attendee when attendees change
   useEffect(() => {
@@ -130,7 +130,7 @@ const [userSelfie, setUserSelfie] = useState<string>('');
           });
           const userInfo = await userInfoResponse.json();
           
-          const { user, token } = await api.authWithGoogle(
+          const { user } = await api.authWithGoogle(
             userInfo.email,
             userInfo.name,
             userInfo.picture
@@ -156,7 +156,7 @@ const [userSelfie, setUserSelfie] = useState<string>('');
       return;
     }
     
-    const { user, token } = await api.authWithPhone(phoneNumber, userName || undefined);
+    const { user } = await api.authWithPhone(phoneNumber, userName || undefined);
     setCurrentUser(user);
     setShowAuthPrompt(false);
     setAuthMethod(null);

@@ -1,9 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { FaCamera, FaRedoAlt, FaCheckCircle, FaSyncAlt, FaArrowLeft } from 'react-icons/fa';
-import { MdCameraswitch, MdPhotoCamera } from 'react-icons/md';
-import { BiCamera, BiRefresh } from 'react-icons/bi';
+import { FaRedoAlt, FaCheckCircle, FaSyncAlt, FaArrowLeft } from 'react-icons/fa';
+import { MdPhotoCamera } from 'react-icons/md';
+import { BiCamera } from 'react-icons/bi';
 
 export const SelfiePage: React.FC = () => {
   const [selfie, setSelfie] = useState<string>('');
@@ -17,7 +17,6 @@ export const SelfiePage: React.FC = () => {
   const navigate = useNavigate();
   const { currentShow } = useApp();
   const [searchParams] = useSearchParams();
-  const isContinue = searchParams.get('continue') === 'true';
 
   // Array of party background images
   const backgroundImages = [
