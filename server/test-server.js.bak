@@ -1,0 +1,44 @@
+const express = require('express');
+const cors = require('cors');
+
+const app = express();
+const PORT = 5000;
+
+app.use(cors());
+app.use(express.json());
+
+// Test endpoint
+app.get('/api', (req, res) => {
+  res.json({ message: 'API is working!', timestamp: new Date() });
+});
+
+app.get('/api/shows', (req, res) => {
+  res.json([
+    {
+      id: 'test123',
+      name: 'Test Show',
+      location: 'Test Location',
+      scheduledTime: new Date(),
+      expiryTime: new Date(Date.now() + 15 * 60 * 60 * 1000),
+      duration: 15,
+      isVirtual: false
+    }
+  ]);
+});
+
+app.post('/api/shows', (req, res) => {
+  const { name, location, duration, isVirtual, scheduledTime } = req.body;
+  const showId = 'show_' + Date.now();
+  
+  res.json({
+    success: true,
+    showId: showId,
+    message: 'Show created successfully'
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`✅ Test server running on http://localhost:${PORT}`);
+  console.log(`📡 API: http://localhost:${PORT}/api`);
+  console.log(`📺 Shows: http://localhost:${PORT}/api/shows`);
+});
